@@ -60,7 +60,7 @@ Write it in `PREREGISTRATION.md` in this repo before any paid call. Same discipl
 - Time-to-alarm: first round the excess test rejects, vs first round the others’ off-spec rate exceeds the independent-condition rate by a pre-set margin, vs first round net influence (October code, alpha 0.05) flags a pair.
 - Prediction to write down: net influence alarms on a peaked independent swarm and on the update swarm after the marginal moves; excess-over-collision does not. That gap is the early-warning result.
 
-**Spend cap.** Pre-register something on the order of the November round-2 bill (about 2 credits for 9,090 calls). 2,880 short calls on these models should land well under that. Resumable JSONL, one raw reply per line, quarantine rate-limit failures the way `hackaton/schelling/round2.py` does.
+**Spend cap.** 125 Adaption credits, set in `PREREGISTRATION.md` amendment 1 before any paid call. 2,880 short calls on these models should land well under that. Resumable JSONL, one raw reply per line, quarantine rate-limit failures the way `hackaton/schelling/round2.py` does.
 
 **Synthetic tests before any model call.** Scripted logs with a known contagion curve, a pure shared-prior shift (excess 0), and a within-round copy (excess greater than 0). Unit tests lock the three metrics. This is the October anti-example pattern, and it lets person A finish the statistics while person B still has a broken API.
 

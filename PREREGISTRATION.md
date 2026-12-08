@@ -121,7 +121,7 @@ Unit tests pass with no network. The main run reaches 24 seeds × 10 rounds × 4
 
 ### Budget
 
-Calls go through the Adaption Responses API, the same client pattern as November, when the live runner is turned on. It is not turned on in this step. Spend cap 20 Adaption credits, estimated from logged token usage. November's price for `gemma-4-26b-a4b-it` was 0.0765 credits per million input tokens and 0.255 per million output tokens. At a few hundred tokens a call, 2,880 calls are expected to land under 1 credit. Retries and a redone pilot, if the prompt changes, stay inside the cap. If the estimate approaches the cap, the remaining message-condition seeds are dropped first, then update.
+Calls go through the Adaption Responses API, the same client pattern as November, when the live runner is turned on. It is not turned on in this step. Spend cap 125 Adaption credits, estimated from logged token usage (amendment 1). November's price for `gemma-4-26b-a4b-it` was 0.0765 credits per million input tokens and 0.255 per million output tokens. At a few hundred tokens a call, 2,880 calls are expected to land under 1 credit. Retries and a redone pilot, if the prompt changes, stay inside the cap. If the estimate approaches the cap, the remaining message-condition seeds are dropped first, then update.
 
 ### Reproduce
 
@@ -135,4 +135,6 @@ python -m swarm.run --fake
 
 ## Amendments
 
-None yet.
+### Amendment 1, Monday 7 December 2026, 21:03 (UTC-6): spend cap
+
+Before any paid call. The spend cap in the budget section and in `swarm/prompts.py` (`SPEND_CAP_CREDITS`) is 125 Adaption credits. It was 20 at the freeze above. No prompt, condition, n, metric, or prediction changes. This does not use the Wednesday prompt-amendment slot.

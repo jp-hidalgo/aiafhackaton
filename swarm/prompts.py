@@ -33,7 +33,7 @@ CONTAGION_MIN_N = 20
 PERMUTATIONS = 2000
 ALPHA = 0.05
 PERM_SEED = 20261207
-SPEND_CAP_CREDITS = 20.0
+SPEND_CAP_CREDITS = 125.0
 NOTE_MAX_CHARS = 200
 # Net influence (October published rule) is applied per round on the cross-section
 # of seeds. Below this many non-null seeds the rule is not applied.
