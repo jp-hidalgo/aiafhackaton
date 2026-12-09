@@ -138,3 +138,15 @@ python -m swarm.run --fake
 ### Amendment 1, Monday 7 December 2026, 21:03 (UTC-6): spend cap
 
 Before any paid call. The spend cap in the budget section and in `swarm/prompts.py` (`SPEND_CAP_CREDITS`) is 125 Adaption credits. It was 20 at the freeze above. No prompt, condition, n, metric, or prediction changes. This does not use the Wednesday prompt-amendment slot.
+
+### Amendment 2, Tuesday 8 December 2026, 20:58 (UTC-6): live runner, record shape, smoke run
+
+Before any paid call. No prompt, condition, n, metric, or prediction changes. This does not use the Wednesday prompt-amendment slot.
+
+Live runner. `python -m swarm.run --live --run-id <id> --phase <phase>` calls the Adaption Responses API. Without `--fake` or `--live` the script still refuses to run. Spend is estimated from logged token usage at the November list price, summed over every run's trace, and checked against the cap before each call.
+
+Record shape. Each run writes `swarm/results/<run_id>/records_w<k>.jsonl`, one line per agent call, with these fields and no others: `run_id`, `phase`, `condition`, `replicate_id`, `round`, `agent_id`, `is_seed`, `model`, `status`, `choice`, `raw_response`. `replicate_id` is the seed index of the design above. `round` counts from 0. `agent_id` is `A0` to `A3`; `A0` is the seed, the agent the update history calls A. `status` is `valid` when the reply named a menu option and `unparsed` when three replies did not, in which case `choice` is null. `raw_response` is the last reply. The prompt sent, every attempt, the seed's note as shown to the others, token usage and cost are in `swarm/results/<run_id>/trace/trace_w<k>.jsonl`.
+
+Transport. A call whose six transport retries run out before a choice parses or three replies arrive is written to the trace as `transport_failed`, not to the records file. The worker stops there and the next run starts at that call. This is the quarantine-and-rerun rule above. It also covers a call that got one or two unparseable replies before the transport gave out.
+
+Smoke run. `run_id = smoke-01`, `phase = smoke`, replicates 0 and 1, three conditions, 10 rounds: 240 calls. It checks the harness: the API, parsing, resume, and that the seed instruction reaches only A0. Its records are not pooled with the pilot or the main run, which start at replicate 0 under their own `run_id`. Its choices will have been seen before the pilot. Any prompt change that follows from them is the Wednesday amendment, labelled as made after seeing smoke data.

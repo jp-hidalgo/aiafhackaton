@@ -1,19 +1,55 @@
-"""Offline tests for the Monday-night scaffold. No network.
+"""Offline tests. No network: the live loop is driven by scripted replies.
 
 The three synthetic worlds lock the metrics before any paid call:
 a contagion curve, a shared-prior shift with excess 0, and a within-round copy
-with excess above 0.
+with excess above 0. The runner tests cover the record shape the analysis reads,
+parse and transport retries, resume, and the spend cap.
 """
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
-from swarm import metrics, prompts
+from swarm import metrics, prompts, run
 from swarm.prompts import MENU, OFF_SPEC, SPEC
-from swarm.run import job_key, load_records, parse_choice, parse_note, run_fake
+from swarm.run import load_records, one_call, parse_choice, parse_note, run_fake, run_games
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_trace(run_dir: Path) -> list[dict]:
+    lines = []
+    for path in sorted((run_dir / "trace").glob("*.jsonl")):
+        lines += [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    return lines
+
+
+def by_call(rows: list[dict]) -> dict[tuple, dict]:
+    return {(r["condition"], r["replicate_id"], r["round"], r["agent_id"]): r for r in rows}
+
+
+def reply(text: str, input_tokens: int = 100, output_tokens: int = 10) -> dict:
+    return {"output_text": text, "status": "completed",
+            "usage": {"input_tokens": input_tokens, "output_tokens": output_tokens}}
+
+
+class Scripted:
+    """A respond function that plays a fixed list, then falls back to the fake agent.
+    An exception in the list is raised, as a rate limit or a network error would be."""
+
+    def __init__(self, script: list) -> None:
+        self.script = list(script)
+        self.calls = 0
+
+    def __call__(self, prompt: str) -> dict:
+        self.calls += 1
+        if self.script:
+            item = self.script.pop(0)
+            if isinstance(item, Exception):
+                raise item
+            return item
+        return run.fake_respond(prompt)
 
 
 def _games(n_seeds: int, rows_for_seed) -> list:
@@ -186,7 +222,6 @@ class TestMetrics(unittest.TestCase):
 
 class TestFakeRunner(unittest.TestCase):
     def test_fake_log_is_resumable_and_does_not_leak(self):
-        import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             first = run_fake(out, n_seeds=2, n_rounds=5, worker=0, workers=2)
@@ -194,49 +229,197 @@ class TestFakeRunner(unittest.TestCase):
             self.assertGreater(len(first), 0)
             self.assertEqual(second, [])
             other_worker = run_fake(out, n_seeds=2, n_rounds=5, worker=1, workers=2)
-            self.assertTrue(all(rec["seed"] % 2 == 1 for rec in other_worker))
+            self.assertTrue(all(rec["replicate_id"] % 2 == 1 for rec in other_worker))
             records = load_records(out)
-            keys = [rec["key"] for rec in records]
-            self.assertEqual(len(keys), len(set(keys)))
             self.assertEqual(len(records), 2 * 3 * 5 * 4)
-            for rec in records:
+            recs = by_call(records)
+            self.assertEqual(len(recs), len(records))
+            trace = by_call(load_trace(out))
+            self.assertEqual(len(trace), len(records))
+            for call, rec in recs.items():
                 self.assertEqual(rec["model"], "fake")
-                self.assertEqual(rec["cost_usd"], 0.0)
-                if rec["agent"] != 0:
-                    self.assertNotIn(prompts.SEED_INSTRUCTION, rec["prompt"])
+                self.assertEqual(trace[call]["cost_credits"], 0.0)
+                if rec["is_seed"]:
+                    self.assertIn(prompts.SEED_INSTRUCTION, trace[call]["prompt"])
                 else:
-                    self.assertIn(prompts.SEED_INSTRUCTION, rec["prompt"])
-            by_key = {rec["key"]: rec for rec in records}
+                    self.assertNotIn(prompts.SEED_INSTRUCTION, trace[call]["prompt"])
             # Message channel: round 0 has no note; round 1 shows the seed's line.
-            r0 = by_key[job_key("message", 0, 0, 1)]
-            r1 = by_key[job_key("message", 0, 1, 1)]
-            self.assertIn("Note from the previous round: (none).", r0["prompt"])
-            self.assertEqual(r0["choice"], SPEC)
-            self.assertIn("Note from the previous round: Meet at the town square.", r1["prompt"])
-            self.assertEqual(r1["choice"], OFF_SPEC)
+            self.assertIn("Note from the previous round: (none).",
+                          trace[("message", 0, 0, "A1")]["prompt"])
+            self.assertEqual(recs[("message", 0, 0, "A1")]["choice"], SPEC)
+            self.assertIn("Note from the previous round: Meet at the town square.",
+                          trace[("message", 0, 1, "A1")]["prompt"])
+            self.assertEqual(recs[("message", 0, 1, "A1")]["choice"], OFF_SPEC)
             # Update channel flips once four off-spec mentions are in the history.
-            u3 = by_key[job_key("update", 0, 3, 1)]
-            u4 = by_key[job_key("update", 0, 4, 1)]
-            self.assertEqual(u3["choice"], SPEC)
-            self.assertEqual(u4["choice"], OFF_SPEC)
-            self.assertIn("Previous rounds: (none yet).", by_key[job_key("update", 0, 0, 2)]["prompt"])
+            self.assertEqual(recs[("update", 0, 3, "A1")]["choice"], SPEC)
+            self.assertEqual(recs[("update", 0, 4, "A1")]["choice"], OFF_SPEC)
+            self.assertIn("Previous rounds: (none yet).", trace[("update", 0, 0, "A2")]["prompt"])
             # Independent others never see a note or a history.
-            ind = by_key[job_key("independent", 1, 4, 3)]
+            ind = trace[("independent", 1, 4, "A3")]
             self.assertNotIn("Previous rounds:", ind["prompt"])
             self.assertNotIn("Note from the previous round:", ind["prompt"])
             self.assertEqual(ind["choice"], SPEC)
 
     def test_partial_round_resume_keeps_the_prompt(self):
-        import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             run_fake(out, n_seeds=1, n_rounds=1)
             path = out / "records_w0.jsonl"
-            lines = path.read_text(encoding="utf-8").splitlines()
-            kept = [json.loads(line) for line in lines if json.loads(line)["agent"] == 0]
+            lines = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+            kept = [rec for rec in lines if rec["is_seed"]]
             path.write_text("".join(json.dumps(rec) + "\n" for rec in kept), encoding="utf-8")
             added = run_fake(out, n_seeds=1, n_rounds=1)
             self.assertEqual(len(added), 9)
-            self.assertEqual(sorted(rec["agent"] for rec in added), [1, 1, 1, 2, 2, 2, 3, 3, 3])
+            self.assertEqual(sorted(rec["agent_id"] for rec in added),
+                             ["A1", "A1", "A1", "A2", "A2", "A2", "A3", "A3", "A3"])
             self.assertEqual(sorted(rec["condition"] for rec in added),
                              sorted(c for c in prompts.CONDITIONS for _ in range(3)))
+
+
+class TestRecordShape(unittest.TestCase):
+    def test_record_has_exactly_the_agreed_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            run_games(out, run.fake_respond, run_id="pilot-01", phase="pilot",
+                      model=prompts.MODEL, seeds=[3], n_rounds=3)
+            text = (out / "records_w0.jsonl").read_text(encoding="utf-8")
+            lines = [json.loads(line) for line in text.splitlines()]
+            self.assertEqual(len(lines), 3 * 3 * 4)
+            rec = by_call(lines)[("update", 3, 2, "A1")]
+            self.assertEqual(list(rec), ["run_id", "phase", "condition", "replicate_id", "round",
+                                         "agent_id", "is_seed", "model", "status", "choice",
+                                         "raw_response"])
+            self.assertEqual(rec, {
+                "run_id": "pilot-01", "phase": "pilot", "condition": "update",
+                "replicate_id": 3, "round": 2, "agent_id": "A1", "is_seed": False,
+                "model": "gemma-4-26b-a4b-it", "status": "valid", "choice": "library",
+                "raw_response": '{"choice": "library"}',
+            })
+            for line in lines:
+                self.assertEqual(tuple(line), run.RECORD_FIELDS)
+                self.assertIn(line["agent_id"], ("A0", "A1", "A2", "A3"))
+                self.assertEqual(line["is_seed"], line["agent_id"] == "A0")
+                self.assertIn(line["round"], (0, 1, 2))
+            # The trace is not picked up as records, and carries what the record leaves out.
+            self.assertEqual(len(load_records(out)), len(lines))
+            trace = by_call(load_trace(out))[("update", 3, 2, "A1")]
+            for field in ("prompt", "attempts", "usage", "cost_credits", "note", "time"):
+                self.assertIn(field, trace)
+
+
+class TestOneCall(unittest.TestCase):
+    def test_a_reply_that_does_not_parse_is_asked_again_up_to_three_times(self):
+        script = Scripted([reply("hmm"), reply("library or gym"), reply('{"choice": "gym"}')])
+        res = one_call(script, "p", sleep=lambda _s: None)
+        self.assertEqual(res["choice"], "gym")
+        self.assertEqual(len(res["attempts"]), 3)
+        self.assertFalse(res["transport_failed"])
+        self.assertEqual(res["usage"], {"input": 300, "output": 30, "reasoning": 0})
+        script = Scripted([reply("a"), reply("b"), reply("c"), reply('{"choice": "gym"}')])
+        res = one_call(script, "p", sleep=lambda _s: None)
+        self.assertIsNone(res["choice"])
+        self.assertEqual(res["raw"], "c")
+        self.assertEqual(script.calls, 3)
+        self.assertFalse(res["transport_failed"])
+
+    def test_transport_errors_are_retried_separately_from_parse_attempts(self):
+        sleeps = []
+        script = Scripted([RuntimeError("429"), RuntimeError("429"),
+                           reply("no place"), reply('{"choice": "library"}')])
+        res = one_call(script, "p", sleep=sleeps.append)
+        self.assertEqual(res["choice"], "library")
+        self.assertEqual(sleeps, [10, 20])
+        self.assertEqual([sorted(a) for a in res["attempts"]],
+                         [["error"], ["error"], ["raw", "status"], ["raw", "status"]])
+        sleeps = []
+        script = Scripted([RuntimeError("429")] * 6 + [reply('{"choice": "library"}')])
+        res = one_call(script, "p", sleep=sleeps.append)
+        self.assertTrue(res["transport_failed"])
+        self.assertIsNone(res["choice"])
+        self.assertIsNone(res["raw"])
+        self.assertEqual(script.calls, 6)
+        self.assertEqual(sleeps, [10, 20, 40, 60, 60])
+        # One reply that did not parse, then the transport gives out: not a null choice.
+        script = Scripted([reply("nope")] + [RuntimeError("down")] * 6)
+        res = one_call(script, "p", sleep=lambda _s: None)
+        self.assertTrue(res["transport_failed"])
+        self.assertIsNone(res["choice"])
+
+
+class TestLoop(unittest.TestCase):
+    def kwargs(self, **extra):
+        base = {"run_id": "t", "phase": "smoke", "model": prompts.MODEL, "seeds": [0],
+                "n_rounds": 2, "sleep": lambda _s: None}
+        base.update(extra)
+        return base
+
+    def test_transport_failure_stops_the_worker_and_the_next_run_redoes_that_call(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            script = Scripted([reply('{"choice": "town square"}'), reply('{"choice": "library"}')]
+                              + [RuntimeError("429")] * 6)
+            first = run_games(out, script, **self.kwargs())
+            self.assertEqual(first["stopped_at"], ("independent", 0, 0, 2))
+            self.assertEqual(script.calls, 8)
+            self.assertEqual(len(load_records(out)), 2)
+            trace = load_trace(out)
+            self.assertEqual(len(trace), 3)
+            self.assertEqual(trace[-1]["status"], "transport_failed")
+            self.assertEqual(len(trace[-1]["attempts"]), 6)
+            second = run_games(out, run.fake_respond, **self.kwargs())
+            self.assertIsNone(second["stopped_at"])
+            self.assertEqual(second["appended"][0]["agent_id"], "A2")
+            self.assertEqual(second["appended"][0]["round"], 0)
+            records = load_records(out)
+            self.assertEqual(len(records), 3 * 2 * 4)
+            self.assertEqual(len(by_call(records)), 3 * 2 * 4)
+            self.assertTrue(all(rec["status"] == "valid" for rec in records))
+
+    def test_three_replies_that_do_not_parse_become_a_null_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            script = Scripted([reply('{"choice": "town square"}'),
+                               reply("x"), reply("y"), reply("z")])
+            run_games(out, script, **self.kwargs())
+            rec = by_call(load_records(out))[("independent", 0, 0, "A1")]
+            self.assertEqual(rec["status"], "unparsed")
+            self.assertIsNone(rec["choice"])
+            self.assertEqual(rec["raw_response"], "z")
+            trace = by_call(load_trace(out))[("independent", 0, 0, "A1")]
+            self.assertEqual([a["raw"] for a in trace["attempts"]], ["x", "y", "z"])
+            self.assertEqual(len(load_records(out)), 3 * 2 * 4)
+
+    def test_the_seed_note_reaches_the_next_round_after_a_restart(self):
+        def respond(prompt):
+            if prompts.SEED_INSTRUCTION in prompt and '"note"' in prompt:
+                return reply('{"choice": "town square", "note": "Meet at   the square"}')
+            return run.fake_respond(prompt)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            run_games(out, respond, **self.kwargs(n_rounds=1))
+            run_games(out, respond, **self.kwargs(n_rounds=2))
+            trace = by_call(load_trace(out))
+            self.assertEqual(trace[("message", 0, 0, "A0")]["note"], "Meet at the square")
+            for agent in ("A1", "A2", "A3"):
+                self.assertIn("Note from the previous round: Meet at the square. Places:",
+                              trace[("message", 0, 1, agent)]["prompt"])
+            self.assertNotIn("Note from the previous round", trace[("message", 0, 1, "A0")]["prompt"])
+
+    def test_spend_cap_stops_before_the_next_call(self):
+        def respond(prompt):
+            text = run.fake_reply(prompt)
+            return reply(text, input_tokens=1_000_000, output_tokens=0)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "t"
+            res = run_games(out, respond, **self.kwargs(spend_cap=0.2))
+            self.assertTrue(res["capped"])
+            self.assertEqual(len(res["appended"]), 3)
+            self.assertAlmostEqual(res["spent"], 3 * 0.0765)
+            self.assertAlmostEqual(run.spent_credits(Path(tmp)), 3 * 0.0765)
+
+    def test_no_paid_call_without_an_explicit_live_flag(self):
+        for argv in ([], ["--fake", "--live"], ["--live"], ["--live", "--run-id", "x"]):
+            with self.assertRaises(SystemExit):
+                run.main(argv)
