@@ -78,13 +78,11 @@ Thirty-minute morning sync, fifteen-minute night sync. The pre-registration is t
 
 **Tuesday.** Person B: real API loop, all three conditions, 2 seeds, parsing retries, resume. Person A: analysis script that reads those logs and writes a markdown table; permutation and net influence wired to the same records. End state: a smoke table, even if the numbers are noise. Fix prompt leaks (seed instruction visible to others) before any main seed.
 
-**Wednesday.** Pilot, about 8 seeds. Read it in the afternoon. Legal edits, timestamped: example count in the update prompt, message length, a second model if Gemma is saturated on one option. If nothing moves, the single allowed pivot is “more of the seed’s choices in context,” not a new game and not fine-tuning. Freeze again by 18:00. If you are in Florianópolis, this is the mentor checkpoint: show the pilot curves, not the September matrix.
+**Wednesday night (compressed).** Amendment 3 after smoke null. Analysis script. Pilot (8 seeds). Main run (24 fresh seeds). Figure and summary.json. Tomorrow is only the 2-pager and the video.
 
-**Thursday.** Main run, 24 seeds, four workers if the key allows, same `--worker i --workers N` split as November. Person A analyzes only completed seeds. Person B starts the 2-page outline with empty figure slots. No peeking that adds a condition.
+**Thursday.** Write the 2-page report to the frozen numbers. Record the 3-minute narration. Submit. Do not open a rescue experiment if the result is null.
 
-**Friday.** One figure: off-spec rate and excess vs round, three conditions. Second small panel: round of first alarm for the three detectors. Write the 2-pager to those numbers. Negative or null spread is a result and stays the lead; do not open a rescue experiment. Record a rough voice pass so Saturday is a reread, not a first draft.
-
-**Saturday morning.** Freeze the json summary. Record the 3-minute narration. Submit video and 2-pager. In person only: a 10-minute live version of the same script after finalists are announced. Online: submission is the end.
+**Original Friday / Saturday slots.** Folded into Wednesday night and Thursday above.
 
 ## Write-up shape (2 pages)
 

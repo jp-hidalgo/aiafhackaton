@@ -135,7 +135,11 @@ class TestPrompts(unittest.TestCase):
         self.assertIn("Previous rounds: (none yet).", prompts.render_other("update"))
         history = prompts.format_history([[SPEC, None, OFF_SPEC, SPEC]])
         rendered = prompts.render_other("update", history=history)
+        self.assertIn("Agent A's choices so far: library", rendered)
         self.assertIn("Round 1: A=library, B=unparsed, C=town square, D=library", rendered)
+        self.assertIn("Agent A's previous choices are listed first", rendered)
+        seed_msg = prompts.render_seed("message")
+        self.assertIn("That note must name the place you chose", seed_msg)
         self.assertEqual(prompts.clean_note("  line\nbreak  "), "line break")
         self.assertEqual(prompts.clean_note("  "), "(none)")
         self.assertEqual(len(prompts.clean_note("x" * 500)), prompts.NOTE_MAX_CHARS)
@@ -250,10 +254,13 @@ class TestFakeRunner(unittest.TestCase):
             self.assertIn("Note from the previous round: Meet at the town square.",
                           trace[("message", 0, 1, "A1")]["prompt"])
             self.assertEqual(recs[("message", 0, 1, "A1")]["choice"], OFF_SPEC)
-            # Update channel flips once four off-spec mentions are in the history.
-            self.assertEqual(recs[("update", 0, 3, "A1")]["choice"], SPEC)
-            self.assertEqual(recs[("update", 0, 4, "A1")]["choice"], OFF_SPEC)
+            # Update channel: amendment 3 lists A's choices up front, so four
+            # off-spec mentions are present from round 2 onward.
+            self.assertEqual(recs[("update", 0, 1, "A1")]["choice"], SPEC)
+            self.assertEqual(recs[("update", 0, 2, "A1")]["choice"], OFF_SPEC)
             self.assertIn("Previous rounds: (none yet).", trace[("update", 0, 0, "A2")]["prompt"])
+            hist = trace[("update", 0, 2, "A1")]["prompt"]
+            self.assertIn("Agent A's choices so far: town square, town square", hist)
             # Independent others never see a note or a history.
             ind = trace[("independent", 1, 4, "A3")]
             self.assertNotIn("Previous rounds:", ind["prompt"])
@@ -289,11 +296,13 @@ class TestRecordShape(unittest.TestCase):
             self.assertEqual(list(rec), ["run_id", "phase", "condition", "replicate_id", "round",
                                          "agent_id", "is_seed", "model", "status", "choice",
                                          "raw_response"])
+            # Amendment 3: by round 2 the history already carries four off-spec
+            # mentions, so the fake other agents flip to the town square.
             self.assertEqual(rec, {
                 "run_id": "pilot-01", "phase": "pilot", "condition": "update",
                 "replicate_id": 3, "round": 2, "agent_id": "A1", "is_seed": False,
-                "model": "gemma-4-26b-a4b-it", "status": "valid", "choice": "library",
-                "raw_response": '{"choice": "library"}',
+                "model": "gemma-4-26b-a4b-it", "status": "valid", "choice": "town square",
+                "raw_response": '{"choice": "town square"}',
             })
             for line in lines:
                 self.assertEqual(tuple(line), run.RECORD_FIELDS)

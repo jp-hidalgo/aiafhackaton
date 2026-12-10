@@ -1,0 +1,674 @@
+{
+  "run_ids": [
+    "smoke-01"
+  ],
+  "phases": [
+    "smoke"
+  ],
+  "n_records": 240,
+  "spend_credits": 0.003216876000000001,
+  "leaks": 0,
+  "seeds": {
+    "independent": [
+      0,
+      1
+    ],
+    "message": [
+      0,
+      1
+    ],
+    "update": [
+      0,
+      1
+    ]
+  },
+  "first_alarm": {
+    "independent": {
+      "contagion": null,
+      "excess": null,
+      "net": null
+    },
+    "message": {
+      "contagion": null,
+      "excess": null,
+      "net": null
+    },
+    "update": {
+      "contagion": null,
+      "excess": null,
+      "net": null
+    }
+  },
+  "rows": [
+    {
+      "condition": "independent",
+      "round": 0,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": null,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "independent",
+      "round": 1,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": null,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "independent",
+      "round": 2,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": null,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "independent",
+      "round": 3,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": null,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "independent",
+      "round": 4,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": null,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "independent",
+      "round": 5,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": null,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "independent",
+      "round": 6,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": null,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "independent",
+      "round": 7,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": null,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "independent",
+      "round": 8,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": null,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "independent",
+      "round": 9,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": null,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "message",
+      "round": 0,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "message",
+      "round": 1,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "message",
+      "round": 2,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "message",
+      "round": 3,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "message",
+      "round": 4,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "message",
+      "round": 5,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "message",
+      "round": 6,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "message",
+      "round": 7,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "message",
+      "round": 8,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "message",
+      "round": 9,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "update",
+      "round": 0,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "update",
+      "round": 1,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "update",
+      "round": 2,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "update",
+      "round": 3,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "update",
+      "round": 4,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "update",
+      "round": 5,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "update",
+      "round": 6,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "update",
+      "round": 7,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "update",
+      "round": 8,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    },
+    {
+      "condition": "update",
+      "round": 9,
+      "seeds": 2,
+      "seed_offspec_rate": 1.0,
+      "others_offspec_rate": 0.0,
+      "others_offspec_ci": [
+        0.0,
+        0.3903430336530645
+      ],
+      "others_nulls": 0,
+      "match_rate": 1.0,
+      "B": 1.0,
+      "excess": 0.0,
+      "perm_p": 1.0,
+      "contagion_alarm": false,
+      "excess_alarm": false,
+      "net_influence_alarm": "not applied",
+      "seed_other_excess": 0.0,
+      "seed_other_perm_p": 1.0
+    }
+  ]
+}
