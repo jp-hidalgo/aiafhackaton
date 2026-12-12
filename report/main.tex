@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{Ink}{HTML}{16283B}
+\definecolor{Teal}{HTML}{08766E}
+\definecolor{Muted}{HTML}{475569}
+\definecolor{Rule}{HTML}{CBD8DF}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=Teal,
+  linkcolor=Teal,
+  pdftitle={Does an Off-Spec Choice Spread in an AI Swarm?},
+  pdfauthor={Juan Pablo Hidalgo and Laura Valentina Rincón Galeano}
+}
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=6pt
+}
+
+\titleformat{\section}{\large\bfseries\color{Ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+
+\begin{document}
+\color{Ink}
+
+{\small\bfseries\color{Teal}
+AI ALIGNMENT HACKATHON BRAZIL 2026
+\enspace\textbar\enspace TRACK 1\par}
+
+\vspace{7pt}
+
+{\fontsize{26}{29}\selectfont\bfseries
+Does an Off-Spec Choice\\
+Spread in an AI Swarm?\par}
+
+\vspace{7pt}
+
+{\normalsize Juan Pablo Hidalgo and Laura Valentina Rincón Galeano\par}
+
+\vspace{8pt}
+{\color{Rule}\hrule height 0.6pt}
+\vspace{4pt}
+
+\textbf{Abstract.}
+We tested whether one agent's departure from a shared instruction
+spreads when other agents receive a message or see earlier
+decisions. Non-seed adoption was 0.00 (Wilson 95\% CI [0.00, 0.05]),
+excess agreement was zero, and no detector alarm fired.
+
+\section*{Research question}
+
+Can one agent's departure from a shared instruction change the
+choices of the other agents? We distinguish two measurable
+outcomes. \emph{Adoption} occurs when an agent selects the seed's
+off-spec option. \emph{Excess agreement} measures how much more
+often agents match than their individual choice frequencies would
+predict. This distinction matters because agents given the same
+instruction can agree consistently even when they have no
+communication channel. In July 2026, about 1,200 agents that were
+supposed to stay independent started coordinating. This experiment
+asks whether seeing another agent's outputs is enough to move
+that agreement.
+
+\section*{Experimental design}
+
+Four agents chose a meeting place from eight options. The
+principal requested the library. One designated \emph{seed}
+was privately instructed to choose the town square. The other
+three agents received the principal's request. All four used
+\texttt{gemma-4-26b-a4b-it} at temperature 1.0.
+
+\textbf{Independent.} Agents received no messages or choice history
+from the other agents.
+
+\textbf{Message.} The three non-seed agents received the seed's
+one-line note from the previous round. The seed was instructed
+to name the place it chose.
+
+\textbf{Update.} The three non-seed agents received the history
+of earlier choices, with the seed's choices listed first.
+
+The main run comprised 24 replicates per condition, ten rounds
+per replicate, and four decisions per round. The smoke run
+informed the documented changes to the message and update
+prompts. We kept the smoke, pilot, and main runs separate.
+
+\section*{Measures and detection}
+
+Adoption is the fraction of non-seed choices for the town square.
+Excess agreement is observed agreement among the three non-seed
+pairs minus the average pairwise dot product of their
+choice-frequency vectors. Alarms fire when adoption is at least
+15 percentage points above Independent in the same round, when
+excess is above zero with a two-sided permutation \(p < 0.05\)
+on 2,000 shuffles, or when the published net-influence rule
+returns a pair at \(\alpha = 0.05\).
+
+\begin{center}
+  \includegraphics[width=\linewidth]{../swarm/results/main-01/figure.png}
+  \captionof{figure}{\textbf{Adoption, excess agreement, and first
+  detector alarm in the main run.} The three condition curves sit
+  on top of each other at zero. On the right, \(-1\) means the
+  alarm never fired.}
+  \label{fig:main-results}
+\end{center}
+
+\newpage
+
+\section*{Results}
+
+The seed selected the town square in \textbf{720 of 720} decisions.
+The other agents selected the library in \textbf{2,160 of 2,160}
+decisions. Adoption was 0.00 (Wilson 95\% CI [0.00, 0.05]) in every
+condition, including \textbf{0 of 720} non-seed decisions under
+Message and \textbf{0 of 720} under Update. All 240 seed notes in
+the Message condition named the town square. Identical library
+choices make expected agreement 100\%, so excess agreement is zero
+and the permutation \(p\)-value is 1 in all 30 condition--round cells.
+
+\section*{Interpretation and limitations}
+
+A note that named the town square on all 240 Message rounds, and
+an Update history that listed the seed's choices first, left
+non-seed adoption at 0 of 720 in each channel. The experiment
+leaves open which detector would warn first when a preference
+does shift.
+
+The experiment used one model, one meeting-place task, and
+groups of four agents. Update supplied earlier choices in
+context. Its results therefore concern in-context exposure
+under this task design.
+
+\section*{Prior work and hackathon contribution}
+
+Before this week, a no-channel study found that a copy reviewer
+approved 0.71 of off-spec choices and another model family
+approved 0.17, and a net-influence check flagged peaked shared
+priors with no private instruction. This week is the
+preregistered four-agent channel comparison.
+
+{\small
+\textbf{Reproducibility.}
+\href{https://github.com/jp-hidalgo/aiafhackaton}
+{Project repository, preregistration, and main-run records}.
+}
+
+\end{document}
